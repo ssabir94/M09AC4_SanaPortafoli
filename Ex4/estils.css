@@ -1,0 +1,233 @@
+* { box-sizing: border-box; }
+
+body{
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #111;
+  background-image:
+    linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)),
+    url("vector.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: #7a1c55; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Contenidor centrat per seccions */
+.contenidor { width: 90%; max-width: 1000px; margin: 0 auto; }
+
+
+h1, h2, h3 { line-height: 1.25; }
+h2 { color: #1f2937; margin-top: 0; margin-bottom: .5rem; }
+p { color: #374151; }
+.descripcio-seccio { color: #6b7280; margin-top: -0.5rem; font-style: italic; }
+
+/*               HEADER            */
+header {
+  position: sticky; top: 0; z-index: 10;
+  color: #fff;
+  background-image:
+    linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)), 
+    url("electrico.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-bottom: 1px solid #222;
+}
+
+
+header .contenidor {
+  display: flex;
+  flex-direction: column;  
+  align-items: flex-start;  /* alineats a l'esquerra dins el contenidor */
+  padding: 0.75rem 0;
+}
+
+/* Marca */
+.brand { margin: 0; font-size: 1.5rem; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+
+/* Menú de navegació */
+nav { padding: 0.25rem 0 0.6rem; }
+
+.menu {
+  display: flex;              /* els <li> en fila */
+  flex-wrap: wrap;            /* permet saltar de línia si cal */
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu li { margin-right: 0.5rem; }
+
+.menu a{
+  display: block;             
+  padding: .5rem .7rem;       
+  border-radius: 8px;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,.6);
+}
+.menu a:hover{
+  background: rgba(255,255,255,.18);
+  text-decoration: none;
+}
+
+
+/*      SECCIONS      */
+
+.bloc { padding: 2.25rem 0; }  
+
+.bloc .contenidor{
+  background: rgba(255,255,255,.85); 
+  border-radius: 12px;
+  padding: 1.25rem
+}
+
+/* Botó principal */
+.boto{
+  display: inline-block;
+  background: #7a1c55;  
+  color: #fff;
+  padding: .65rem 1rem;
+  border-radius: 10px;
+  font-weight: 700;
+}
+.boto:hover{ background: #8f2563; text-decoration: none; }
+
+/*        GALERIA     */
+.galeria{
+  display: flex;               
+  flex-wrap: wrap;             
+  justify-content: center;     /* centrat horitzontal del conjunt */
+  align-items: flex-start;     /* alineació superior de les targetes */
+  margin-top: 1.25rem;
+}
+
+.targeta{
+  flex: 0 0 300px;             
+  margin: 0 .6rem 1.1rem;      /* separació entre targetes */
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+  display: flex;               /* per apilar imatge + contingut */
+  flex-direction: column;
+}
+
+.contingut-targeta{
+  padding: 0.75rem 0.9rem;
+  font-style: oblique;
+  background-color: #ead4e1;   
+}
+.targeta h3{ margin: 0 0 0.25rem 0; font-size: 1.05rem; color: #1f2937; font-weight: 700; }
+.targeta p{ margin: 0 0 0.5rem 0; color: #374151; }
+.enllac { font-size: 0.95rem; }
+
+
+/*        TAULA D’HABILITATS       */
+.taula{
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+  background: #efbbd5;          
+}
+.taula th, .taula td{
+  border: 1px solid #ddd;
+  padding: 0.5rem;
+  text-align: left;
+}
+.taula thead th{
+  background: #7a6273;      
+  color: #fff;
+}
+.taula tfoot td{ font-size: 0.9rem; color: #555; }
+
+/* Columna d’icones */
+.taula .icona{ width: 64px; text-align: center; }
+.taula .icona img{
+  width: 40px; height: 40px;
+  object-fit: contain; display: inline-block;
+}
+
+
+/*            FORMULARI            */
+
+.formulari{
+  max-width: 520px;
+  display: flex;              
+  flex-direction: column;     /* camps en columna */
+  align-items: stretch;       /* inputs ocupen l’ample disponible */
+}
+
+.formulari label{ display:block; margin: 0.6rem 0 0.2rem; }
+
+.formulari input,
+.formulari textarea{
+  width: 100%;
+  padding: 0.55rem;
+  border: 1px solid #384a65;
+  border-radius: 6px;
+  background-color: #d6b6cb; 
+}
+.formulari input::placeholder,
+.formulari textarea::placeholder{ color:#9ca3af; }
+
+.formulari button{
+  margin-top: 0.8rem;
+  padding: 0.6rem 1rem;
+  border: 0;
+  background: #0a58ca;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  align-self: flex-start;    
+}
+.formulari button:hover{ background:#084298; }
+
+
+/*               FOOTER            */
+footer{
+  border-top: 1px solid #e5e7eb;
+  color: #fff;
+  background-image:
+    linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.45)), 
+    url("electrico.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 1rem 0;
+  font-size: 0.95rem;
+  text-shadow: 0 1px 2px rgba(0,0,0,.6);
+}
+
+
+footer .contenidor{
+  display: flex;
+  justify-content: center;   
+  align-items: center;        
+  flex-wrap: wrap;            
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+  color: #fff;   /* assegura el blanc del text “© 2025 · Sana Sabir · …” */
+}
+
+footer a{ color:#fff; text-decoration: underline; }
+footer a:hover{ text-decoration: none; }
+
+
+
+@media (max-width: 640px){
+  .menu li { margin-right: 0; margin-bottom: 0.25rem; }
+
+  .targeta{
+    flex: 1 1 100%;
+    margin: 0 0 1rem 0;   
+  }
+
+  .bloc .contenidor{ padding: 0.8rem; }
+}

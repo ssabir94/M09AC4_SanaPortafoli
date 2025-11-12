@@ -1,0 +1,230 @@
+*{ margin:0; padding:0; box-sizing:border-box; }
+img{ max-width:100%; height:auto; display:block; }
+ul{ list-style:none; }
+a{ text-decoration:none; color:inherit; }
+body{ font-family: Arial, Helvetica, sans-serif; color:#333; background:#fff; line-height:1.45; }
+html,body{ overflow-x:hidden; }
+
+/* =========================
+   AVÍS I CAPÇALERA 
+========================= */
+.aviso{ background:#09095d; color:#fff; text-align:center; padding:10px 12px; font-size:14px; }
+
+.cabecera{ border-bottom:1px solid #ddd; padding:15px 0; }
+
+/* logo | buscador | icones */
+.cabecera-superior{
+  display:grid;
+  grid-template-columns: auto 1fr auto;
+  align-items:center;
+  gap:20px;
+  padding:0 30px;
+}
+
+.logo img{ height:60px; }
+
+/* buscador: camp | botó */
+.buscador{
+  display:grid;
+  grid-template-columns: 1fr auto;
+  gap:8px;
+}
+.buscador input{ width:100%; padding:6px 8px; font-size:14px; }
+.buscador button{ padding:6px 12px; background:#333; color:#fff; border:0; cursor:pointer; }
+
+.iconos{
+  display:grid;
+  grid-auto-flow: column;
+  gap:15px;
+}
+
+
+.menu ul{
+  display:grid;
+  grid-auto-flow: column;
+  justify-content:end;
+  gap:30px;
+  padding:10px 40px 10px 0;  
+  margin-top:12px;
+}
+@media (min-width:1200px){
+  .menu ul{ padding-right:60px; }      
+}
+.menu a{ font-weight:700; }
+
+/* =========================
+   CONTENIDOR CENTRAL
+========================= */
+.contenido{ max-width:1200px; margin:0 auto; padding:0 20px; }
+@media (min-width:1200px){
+  .contenido{ max-width:1360px; }      
+}
+
+
+main.contenido{
+  display:grid;
+  gap:24px;
+  grid-template-columns:1fr;
+  grid-template-areas:
+    "portada"
+    "tarjetas"
+    "regalos"
+    "finales";
+  padding:24px 16px 48px;
+}
+.portada{ grid-area:portada; }
+.tarjetas{ grid-area:tarjetas; }
+.regalos{ grid-area:regalos; }
+.imagenes-finales{ grid-area:finales; }
+
+.portada{
+  width:100vw;
+  position:relative;
+  left:50%; right:50%;
+  margin-left:-50vw; margin-right:-50vw;
+
+  display:grid;
+  grid-template-columns: 40px 1fr 40px;  /* fletxa | imatge | fletxa */
+  grid-template-rows: 1fr;
+  grid-template-areas: "prev foto next";
+  min-height:420px;
+  background:#eee;
+  overflow:hidden;
+}
+
+
+.imagen-portada{ grid-area:foto; }
+.imagen-portada img{ width:100%; height:600px; object-fit:cover; }
+
+.portada .anterior,
+.portada .siguiente{
+  display:grid; place-items:center;
+  font-size:28px; opacity:.35; transition:opacity .2s;
+}
+.portada .anterior{ grid-area:prev; }
+.portada .siguiente{ grid-area:next; }
+.portada .anterior:hover, .portada .siguiente:hover{ opacity:.7; }
+
+/* QUADRE blanc translúcid */
+.texto-portada{
+  grid-column:1 / -1;
+  grid-row:1 / -1;
+  justify-self:end;         
+  align-self:center;         
+  background:rgba(255,255,255,0.85);
+  padding:60px 40px;
+  max-width:420px;
+  margin-right:60px;
+  border:1px solid #ddd;
+  text-align:center;
+
+  display:grid;
+  row-gap:12px;
+  z-index:1;                
+}
+.texto-portada h1{ font-size:48px; color:rgb(167,48,153); }
+.texto-portada p{ font-size:16px; color:#333; }
+.texto-portada .boton{
+  display:inline-block; padding:12px 32px;
+  background:rgb(167,48,153); color:#fff; border:0; font-weight:700;
+}
+
+
+@media (max-width:700px){
+  .texto-portada{
+    justify-self:center;
+    margin-right:0;
+    max-width:90%;
+    padding:36px 24px;
+  }
+  .texto-portada h1{ font-size:34px; }
+}
+
+/* =========================
+   TARGETES
+========================= */
+
+.tarjetas{
+  margin-left:-20px;
+  margin-right:-20px;
+
+  display:grid;
+  gap:20px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+
+.tarjeta{
+  display:grid;
+  border:1px solid #eee;
+  background:#fff;
+  overflow:hidden;
+}
+.tarjeta > *{ grid-area: 1 / 1 / 2 / 2; }
+
+.tarjeta img{
+  width:100%;
+  height:320px;
+  object-fit:cover;
+}
+
+.texto-tarjeta{
+  align-self:stretch;
+  justify-self:stretch;
+  background: rgba(255,255,255,0.85);
+  padding:24px 20px;
+
+  display:grid;
+  align-content:start;      
+  row-gap:8px;
+  text-align:left;
+}
+.texto-tarjeta h2{ font-size:26px; margin-bottom:4px; color:#000; }
+.texto-tarjeta p { font-size:15px; color:#555; }
+
+/* =========================
+   BLOC GIFTS
+========================= */
+.regalos{
+  text-align:center; margin-top:8px;
+  margin-left:-20px; margin-right:-20px; 
+}
+.regalos h2{ font-size:28px; margin-bottom:10px; color:#000; }
+.regalos .linea{ width:64px; height:2px; background:rgb(167,48,153); margin:0 auto 16px; }
+
+.lista-regalos{
+  display:grid; gap:16px;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+}
+.lista-regalos li{ border:1px solid #eee; background:#fff; overflow:hidden; }
+.lista-regalos img{ width:100%; height:200px; object-fit:cover; }
+
+/* ==============
+   BANNERS
+===================== */
+.imagenes-finales{
+  width:100vw;
+  position:relative;
+  left:50%; right:50%;
+  margin-left:-50vw; margin-right:-50vw;
+
+  display:grid;
+  gap:24px;
+  grid-template-columns:1fr;             
+  padding:0 16px 0;                      
+}
+@media (min-width:900px){
+  .imagenes-finales{ grid-template-columns:1fr 1fr; } 
+}
+
+.imagen-final{ display:grid; }
+.imagen-final > *{ grid-area: 1 / 1 / 2 / 2; }
+.imagen-final img{ width:100%; height:420px; object-fit:cover; }
+.imagen-final h2{
+  align-self:end;                     
+  text-align: center;
+  background:rgba(255, 255, 255, 0.667);
+  color:#000;
+  padding:60px 20px;
+  font-size:28px;
+}

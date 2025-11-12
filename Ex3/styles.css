@@ -1,0 +1,278 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ====== ESTIL GENERAL ====== */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #333;
+  background: #fff;
+}
+
+a { color: #333; text-decoration: none; }
+ul { list-style: none; }
+
+/* ====== AVÍS SUPERIOR ====== */
+.aviso {
+  background: #09095d;
+  color: #fff;
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+}
+
+/* ====== CABECERA ====== */
+.cabecera {
+  border-bottom: 1px solid #ddd;
+  padding: 15px 0;
+}
+
+/* fila superior: logo | buscador | iconos */
+.cabecera-superior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 30px;
+}
+
+/* logo */
+.logo img {
+  height: 60px;
+  display: block;
+}
+
+/* buscador central i ample */
+.buscador {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+}
+
+.buscador input {
+  flex: 1;
+  padding: 6px 8px;
+  font-size: 14px;
+}
+
+.buscador button {
+  padding: 6px 12px;
+  background: #333;
+  color: #fff;
+  border: 0;
+  cursor: pointer;
+}
+
+/* iconos dreta */
+.iconos a { margin-left: 15px; }
+
+/* ====== MENÚ PRINCIPAL ====== */
+.menu ul {
+  display: flex;
+  justify-content: flex-end;
+  background: #fff;
+  padding: 10px 0;
+  margin-top: 12px;
+}
+
+.menu li { margin: 0 30px; }
+.menu a { font-weight: bold; }
+
+/* ====== CONTENIDOR CENTRAL ====== */
+.contenido {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ====== PORTADA A TOT L’AMPLE ====== */
+.portada {
+  position: relative;
+  margin: 20px 0;
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+.imagen-portada img {
+  width: 100%;
+  height: 600px;
+  display: block;
+}
+
+
+/* quadre de text superposat */
+.texto-portada {
+  position: absolute;
+  right: 30px;
+  top: 20%;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 100px 20px;
+  width: 30vw;
+  min-width: 380px;
+  max-width: 640px;
+  text-align: center;
+}
+
+.texto-portada h1 {
+  font-size: 38px;
+  margin-bottom: 8px;
+  color: rgb(167, 48, 153);
+}
+
+.texto-portada p {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.boton {
+  display: inline-block;
+  padding: 20px 86px;
+  border: 1px solid #333;
+  background: #fff;
+  color: #333;
+  font-size: 14px;
+}
+
+/* fletxes portada */
+.anterior, .siguiente {
+  position: absolute;
+  top: 85%;
+  text-decoration: none;
+  background: #fff;
+  padding: 6px 10px;
+  color: #333;
+  border: 1px solid #ddd;
+}
+.anterior { left: 8px; }
+.siguiente { right: 8px; }
+
+
+/* ====== TRES TARGETES ====== */
+.tarjetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 0 16px; /* marge blanc als costats */
+  margin: 0;
+}
+
+.tarjeta {
+  position: relative;
+  flex: 1 1 31.5%; 
+  border: 1px solid #ddd;
+  background: #f7f7f7;
+  min-width: 340px; 
+}
+
+/* imatge de la targeta */
+.tarjeta img {
+  width: 100%;
+  height: 365px;     
+  object-fit: cover;
+  display: block;
+}
+
+/* text superposat */
+.texto-tarjeta {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  color: #fff;
+  padding: 160px 16px;  /* ajustat a la nova alçada d’imatge */
+  background: rgba(0,0,0,0.45);
+  text-align: center;
+}
+
+.texto-tarjeta h2 { font-size: 20px; margin-bottom: 6px; }
+.texto-tarjeta p  { font-size: 13px; }
+
+/* ====== BLOC GIFTS ====== */
+.regalos {
+  text-align: center;
+  margin: 60px 0;
+}
+
+.regalos h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.linea {
+  width: 80px;
+  height: 3px;
+  background: #333;
+  margin: 0 auto 25px auto;
+}
+
+.lista-regalos {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: nowrap;   /* 7 en una línia */
+  padding: 0;
+}
+
+.lista-regalos li { flex: 0 0 auto; }
+
+.lista-regalos img {
+  width: 195px;
+  height: 200px;
+  object-fit: cover;
+  border: 1px solid #ddd;
+  display: block;
+}
+
+
+/* ====== BANNERS FINALS (2 columnes) ====== */
+.imagenes-finales {
+  position: relative;
+  width: 100vw;         /* tota l’amplada de la finestra */
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;   /* surt del contenidor central (mateix truc que .portada) */
+  margin-right: -50vw;
+
+  display: flex;        /* dos banners en fila */
+  flex-wrap: wrap;      /* si és estret, cauen en columna */
+  gap: 0;               /* sense separació per a efecte “full-bleed” */
+  margin-top: 40px;
+}
+
+.imagen-final {
+  position: relative;
+  flex: 1 1 50%;        /* dues columnes */
+  border: 0;            /* sense marc per ocupar de costat a costat */
+  background: #000;     /* ajuda si la foto no és exacta: evita “fissures” blanques */
+  min-width: 360px;
+}
+
+.imagen-final img {
+  width: 100%;
+  height: 420px;        /* alçada dels banners (ajusta si cal) */
+  object-fit: cover;    /* omple sense deformar */
+  display: block;
+}
+
+/* Títol superposat */
+.imagen-final h2 {
+  position: absolute;
+  left: 0;
+  right: 0;            /* que ocupi l’ample del banner */
+  bottom: 0;
+
+  height: 160px;       /* ALÇADA FIXA de la franja (ajusta 140–180 si vols) */
+  background: rgba(255,255,255,0.75);
+
+  display: flex;       /* centrat vertical simple amb Flex (visto a classe) */
+  align-items: center;
+  padding-left: 200px;  /* marge a l’esquerra; elimina el padding gegant */
+
+  font-size: 60px;     /* mateixa mida per als dos títols */
+  line-height: 1.1;
+  color: #000;
+}

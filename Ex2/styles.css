@@ -1,0 +1,73 @@
+/* Reset bàsic */
+* { margin: 0; padding: 0; }
+
+/* Fons i tipografia generals */
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #123b17; /* verd fosc */
+  color: #e6f2ea;
+}
+
+/* Contenidor central */
+.wrap {
+  width: 1000px;   /* el mantenim com TU el tens */
+  margin: 24px auto;
+}
+
+/* Títol */
+h1 {
+  font-weight:lighter;
+  margin: 0 0 80px 0;    /* separació sota el títol */
+  color: #dfeee6;
+  font-size: 70px;
+}
+
+/* Flex container del mosaic */
+.start {
+  display: flex;               /* Flexbox */
+  flex-direction: row;
+  flex-wrap: wrap;             /* permet saltar de línia */
+  justify-content: flex-start; /* alineació horitzontal */
+  align-items: flex-start;     /* alineació vertical dels ítems */
+  padding: 0;                  /* sense padding lateral */
+}
+
+/* —— Regla comuna per a totes les caixes —— */
+.mail, .calendar, .internet, .store, .people, .photos, .maps, .skydrive,
+.messaging, .video, .music, .desktop, .weather, .xbox, .camera {
+  width: 140px;
+  height: 140px;
+  margin: 4px;                /* el que ja tens */
+  display: flex;
+  justify-content: flex-start; /* esquerra (eix principal) */
+  align-items: flex-end;       /* abaix (eix creuat) */
+
+  padding: 8px;                /* separació del cantó (model de caixes) */
+  text-align: left;            /* coherència amb el cantó esquerre */
+  font-weight: bold;
+  color: #fff;
+  border: 2px solid rgba(0,0,0,0.25);
+}
+
+/* —— Dobles  —— */
+.mail, .calendar, .people, .photos, .messaging, .video, .music, .desktop, .weather { width: 306px; }
+
+/* —— Colors caixetes —— */
+.mail     { background: #88d7e5; } 
+.calendar { background: #463e62; } 
+.internet { background: #1f8fbf; } 
+.store    { background: #3aa657; } 
+
+.people   { background: #c8512d; } 
+.photos   { background: #88d7e5; } 
+.maps     { background: #7e0469; } 
+.skydrive { background: #0a4e79; } 
+
+.messaging{ background: #8e24aa; } 
+.video    { background: #c74343; } 
+.music    { background: #c8512d; } 
+
+.desktop  { background: #c5cccd; } 
+.weather  { background: #2b7cd3; } 
+.xbox     { background: #3aa657; } 
+.camera   { background: #c74343; } 

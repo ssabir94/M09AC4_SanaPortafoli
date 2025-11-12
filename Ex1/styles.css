@@ -1,0 +1,56 @@
+* { margin: 0; padding: 0; }
+
+.marc-titol, p, .cataleg {
+  width: 1312px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Títol */
+.marc-titol { background:#000; padding:8px 0; margin-top:16px; margin-bottom:16px; }
+.marc-titol h1 { color:#ddd; text-align:center; }
+
+/* Etiquetes */
+p { margin-top:8px; margin-bottom:8px; font-size: larger;font-weight: bold;}
+
+/* Contenidors Flex */
+.cataleg{
+  display:flex;
+  flex-direction:row;
+  justify-content:flex-start;
+  align-items:flex-start;
+  background:#eee;
+  padding:8px 0;
+}
+
+/* CONTENIDOR NO-WRAP: deixem veure una mica el 7è ítem */
+.cataleg.no-wrap{
+  flex-wrap: nowrap;
+  overflow: hidden;        /* Tallat, sense scroll */
+  width: 1312px;           
+}
+
+.cataleg.wrap{
+  flex-wrap:wrap;
+  align-content:flex-start;
+  width: 1312px;
+}
+
+/* ITEMS */
+.item{
+  flex: 0 0 198px;      /* NO creixen, NO s’encongeixen, base 198px */
+  width:198px;
+  margin:8px;
+  border:1px solid #ccc;
+  background:#fff;
+  text-align:center;
+}
+
+.item img{
+  height:120px;
+  width:auto;
+  display:block;
+  margin:0 auto;
+}
+
+.item:hover{ border-color:#888; }
